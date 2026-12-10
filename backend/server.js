@@ -42,6 +42,7 @@ app.use(
     origin: [
       process.env.ALLOWED_ORIGIN || 'https://barangay-pinyahan-website-bz6q.onrender.com',
       'https://barangay-pinyahan-website-prod.onrender.com',
+      'http://localhost:3000',
       'http://localhost:3001',
     ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],

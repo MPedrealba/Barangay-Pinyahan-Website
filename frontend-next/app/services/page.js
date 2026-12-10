@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import ArtaSideLayout from '@/components/ArtaSideLayout';
 import { apiGet } from '@/lib/api';
 
 function parseArray(value) {
@@ -173,32 +174,34 @@ export default function ServicesPage() {
             </div>
           </section>
 
-          {/* Service Listing */}
-          <section className="w-[90%] max-w-[1200px] mx-auto py-8 md:py-12">
-            <h3 className="text-xl md:text-[1.8rem] font-extrabold text-gray-800 uppercase mb-6 text-center tracking-wide">
-              SERVICE LISTING
-            </h3>
+          {/* Service Listing with ARTA & No Noon Break Flanking Posters */}
+          <section className="w-[95%] max-w-[1480px] mx-auto py-8 md:py-12">
+            <ArtaSideLayout>
+              <h3 className="text-xl md:text-[1.8rem] font-extrabold text-gray-800 uppercase mb-6 text-center tracking-wide">
+                SERVICE LISTING
+              </h3>
 
-            {loading ? (
-              <div className="py-20 flex flex-col items-center justify-center text-gray-400 gap-3">
-                <i className="fas fa-spinner fa-spin text-3xl text-[#006eb3]" />
-                <span className="text-sm font-semibold">Loading barangay services...</span>
-              </div>
-            ) : services.length === 0 ? (
-              <div className="text-center py-16 text-gray-500 font-medium">
-                No active services available at this time.
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
-                {services.map((card) => (
-                  <ServiceCard
-                    key={card.id || card.key}
-                    card={card}
-                    onLearnMore={() => showDetail(card)}
-                  />
-                ))}
-              </div>
-            )}
+              {loading ? (
+                <div className="py-20 flex flex-col items-center justify-center text-gray-400 gap-3">
+                  <i className="fas fa-spinner fa-spin text-3xl text-[#006eb3]" />
+                  <span className="text-sm font-semibold">Loading barangay services...</span>
+                </div>
+              ) : services.length === 0 ? (
+                <div className="text-center py-16 text-gray-500 font-medium">
+                  No active services available at this time.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6 mt-8">
+                  {services.map((card) => (
+                    <ServiceCard
+                      key={card.id || card.key}
+                      card={card}
+                      onLearnMore={() => showDetail(card)}
+                    />
+                  ))}
+                </div>
+              )}
+            </ArtaSideLayout>
           </section>
         </>
       )}
@@ -297,8 +300,8 @@ export default function ServicesPage() {
 // ── Service Card Component ────────────────────────────────────────────────────
 function ServiceCard({ card, onLearnMore, compact }) {
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6 md:p-8 flex items-center gap-5 md:gap-6 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-lg">
-      <div className="text-5xl md:text-[3.5rem] text-[#006eb3] min-w-[70px] text-center shrink-0">
+    <div className="bg-white rounded-2xl shadow-md p-5 sm:p-6 flex items-center gap-4 sm:gap-5 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+      <div className="text-4xl sm:text-5xl text-[#006eb3] min-w-[54px] sm:min-w-[60px] text-center shrink-0">
         <i className={card.icon || 'fas fa-file-invoice'} aria-hidden="true" />
       </div>
       <div className="flex-1 flex flex-col gap-3 md:gap-4 min-w-0">
