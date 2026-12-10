@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import ArtaSideLayout from '@/components/ArtaSideLayout';
 
 // ── Status styling and step order ──────────────────────────────────────────
 const STATUS_STEPS = [
@@ -147,8 +148,7 @@ function TrackServiceRequestContent() {
   const currentStepIdx = statusInfo?.stepIndex ?? 0;
 
   return (
-    <div className="bg-[#f4f7fb] min-h-[75vh] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto">
 
         {/* Header Title */}
         <div className="text-center mb-8">
@@ -458,7 +458,6 @@ function TrackServiceRequestContent() {
           </div>
         )}
 
-      </div>
     </div>
   );
 }
@@ -466,16 +465,20 @@ function TrackServiceRequestContent() {
 export default function TrackServiceRequestPage() {
   return (
     <PublicShell activeHref="/track-service-request">
-      <Suspense fallback={
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="text-center">
-            <i className="fas fa-spinner fa-spin text-3xl text-[#006eb3] mb-3" />
-            <p className="text-sm font-semibold text-gray-600">Loading service tracking…</p>
-          </div>
-        </div>
-      }>
-        <TrackServiceRequestContent />
-      </Suspense>
+      <div className="bg-[#f4f7fb] min-h-[75vh] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+        <ArtaSideLayout>
+          <Suspense fallback={
+            <div className="min-h-[60vh] flex items-center justify-center">
+              <div className="text-center">
+                <i className="fas fa-spinner fa-spin text-3xl text-[#006eb3] mb-3" />
+                <p className="text-sm font-semibold text-gray-600">Loading service tracking…</p>
+              </div>
+            </div>
+          }>
+            <TrackServiceRequestContent />
+          </Suspense>
+        </ArtaSideLayout>
+      </div>
     </PublicShell>
   );
 }
